@@ -45,5 +45,6 @@ private class HelloWorldState {
 when you run above code you will get:
 
 ![android-hello-world](https://user-images.githubusercontent.com/5303301/212223898-3a36b2e8-d7f0-4e19-9a18-bf653fe6e0e1.png|width=100px)
+<img src="https://user-images.githubusercontent.com/5303301/212223898-3a36b2e8-d7f0-4e19-9a18-bf653fe6e0e1.png" width="100" height="100">
 
 
