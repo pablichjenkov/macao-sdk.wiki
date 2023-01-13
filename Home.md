@@ -1,4 +1,6 @@
-### What is UiState3
+**What is UiState3**
+<BR>
+<BR>
 When you write code in compose, you can bind the renderable State to the Composable function in the following manner.
 
 ```kotlin
