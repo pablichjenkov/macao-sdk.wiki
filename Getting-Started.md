@@ -1,5 +1,3 @@
-## Getting started!
-
 The best way to get started is by creating a **HelloWorld** type of app, are you ready?
 
 A simple node will look something like this:
