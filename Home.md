@@ -50,5 +50,6 @@ when you run above code you will get:
 
 <img title="Browser" width="800" alt="uistate3-hello-world-web" src="https://user-images.githubusercontent.com/5303301/212225160-2339549f-f136-426e-8280-2c5c73d8aff7.png">
 
+***
 Woola! You have created an application that runs in all the platforms. The code in each platform is pretty much the same and looks like bellow:
 
