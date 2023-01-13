@@ -43,5 +43,7 @@ private class HelloWorldState {
 ```
 
 when you run above code you will get:
-![uistate3/helloworld](![docs/images/android-hello-world](android-hello-world.png))
+
+![android-hello-world](https://user-images.githubusercontent.com/5303301/212223898-3a36b2e8-d7f0-4e19-9a18-bf653fe6e0e1.png)
+
 
