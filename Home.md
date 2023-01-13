@@ -94,7 +94,8 @@ data class SomeNodeState
 
 ```
 
-That is all it is, a glue class for 2 things, a Composable function and the state it renders!
+That is all it is, a glue class for 2 things, a Composable function and the state it renders.
+Now, the major difference between the Activity and a Node, is that you have control of its constructor and internal implementation, things you don't have in the Android Activity code, and it really makes a huge difference. This allows you to build Node trees or any other structure, easy dependency injection, easy Node serialization and so much. Continue reading and you will find out.
 
 [Getting Started](https://github.com/pablichjenkov/uistate3/wiki/1.-Getting-Started)
 
