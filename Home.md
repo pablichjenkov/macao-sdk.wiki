@@ -96,4 +96,6 @@ data class SomeNodeState
 
 That is all it is, a glue class for 2 things, a Composable function and the state it renders!
 
+[Getting Started](https://github.com/pablichjenkov/uistate3/wiki/1.-Getting-Started)
+
  
