@@ -1,0 +1,47 @@
+## Getting started!
+
+The best way to get started is by creating a hello world app, are you ready?
+
+A simple node will look something like this:
+
+```kotlin
+class HelloWorldNode : Node() {
+
+    private val helloWorldState = HelloWorldState()
+
+    @Composable
+    override fun Content(modifier: Modifier) {
+        HelloWorldView(helloWorldState)
+    }
+
+}
+
+@Composable
+private fun HelloWorldView(helloWorldState: HelloWorldState) {
+
+    val userName = helloWorldState.userName
+
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text("Enter your name:")
+        OutlinedTextField(
+            value = userName,
+            onValueChange = {
+                helloWorldState.userName = it
+            }
+        )
+        Text("Great to meet you: $userName")
+    }
+}
+
+private class HelloWorldState {
+    var userName by mutableStateOf("")
+}
+
+```
+
+when you run above code you will get:
+![uistate3/helloworld](![docs/images/android-hello-world](android-hello-world.png))
+
