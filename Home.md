@@ -43,12 +43,12 @@ private class HelloWorldState {
 ```
 
 when you run above code you will get:
----
+
 <img title="Android" src="https://user-images.githubusercontent.com/5303301/212223898-3a36b2e8-d7f0-4e19-9a18-bf653fe6e0e1.png" alt="uistate3-hello-world-android" width="300">
----
+
 <img title="JVM" width="500" alt="uistate3-hello-world-jvm" src="https://user-images.githubusercontent.com/5303301/212225570-9e90a056-502d-4fc1-90fc-79260faa7775.png">
----
+
 <img title="Browser" width="800" alt="uistate3-hello-world-web" src="https://user-images.githubusercontent.com/5303301/212225160-2339549f-f136-426e-8280-2c5c73d8aff7.png">
 
-
+Woola! You have created an application that runs in all the platforms. The code in each platform is pretty much the same and looks like bellow:
 
