@@ -1,35 +1,37 @@
 **What is UiState3**
 <BR>
 <BR>
-When you write code in compose, you can bind the renderable State to the Composable function in the following manner.
+When you write code in compose, very often, you bind a State to a Composable function in the following manner.
 
 ```kotlin
 
+val composeRootState = ComposeStateRootFactory.getState() // This state is host somewhere in your Application
+
 setContent {
-    ComposeRootRendererFunction(ComposedStateRoot())
+    ComposeRootRendererFunction(composeRootState) // This function is isolated from the State it renders
 }
 
 ```
 
-Most of the time your App state will be composed of other state that it `contains` within itself. We can model it like bellow, lets assume we have a nested renderable state with 3 levels.
+Very often too, your App state will be composed of other sub state classes within itself. We can model it like bellow, let's assume we have a nested renderable state with 3 levels.
 
 ```kotlin
-class ComposedStateRoot {
-    val composeStateLevel2 = ComposedStateLevel2()
+class ComposeStateRootImpl: IComposeStateRoot {
+    val composeStateLevel2 = ComposeStateLevel2()
 }
 
-class ComposedStateLevel2 {
-    val composeStateLevel3 = ComposedStateLevel3()
+class ComposeStateLevel2Impl : IComposeStateLevel2 {
+    val composeStateLevel3 = ComposeStateLevel3()
 }
 
-class ComposedStateLevel3
+class ComposeStateLevel3Impl : IComposeStateLevel3
 ```
 
 Typically to render that App state we will do something like:
 
 ```kotlin
 @Composable
-fun ComposeRootRendererFunction(stateRoot: ComposedStateRoot) {
+fun ComposeRootRendererFunction(stateRoot: IComposeStateRoot) {
     ...
     ComposeLevel2RendererFunction(stateRoot.composeStateLevel2)
     ...
@@ -48,13 +50,13 @@ fun ComposeLevel3RendererFunction(stateLevel3: ComposedStateLevel3) {
 }
 ```
 
-and use it like
+The binding of a composable and the state it renders inside a composable is pretty straightforward. However, the root state doesn't have a parent state. It lives somewhere else, usually the platform entry point component. In Android for instance, you would use it like bellow:
 
 ```kotlin
 class MainActivity : ComponentActivity() {
 
     // MainActivity host the state
-    val composedStateRoot = ComposedStateRoot()
+    val composeStateRoot = ComposeStateRootProvider.get()
     
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -67,9 +69,9 @@ class MainActivity : ComponentActivity() {
 }
 ```
 
-The Activity in this case is playing the role of the glue class that binds the 2 elements, the function and the state it process.
-The same role the Activity is playing in this example is the same role a **Node** does in UiState3. A node is basically a class that host
-a state for a composable function to be rendered at some point.
+In this case, the Activity plays the role of the glue class that binds the 2 elements, the function and the state it renders.
+The same role the Activity is playing in this example, is the same role a **Node** does in **UiState3**. A node is basically a class that host
+a state for a composable function to render at some point.
 
 ```kotlin
 class SomeNode : Node {
@@ -94,9 +96,9 @@ data class SomeNodeState
 
 ```
 
-That is all it is, a glue class for 2 things, a Composable function and the state it renders.
+That is all it is, a glue class for 2 things, a Composable function and the State it renders.
 <BR>
-Now, the major difference between the Activity and a Node, is that you have control of its constructor and internal implementation, things you don't have in the Android Activity code, and it really makes a huge difference. This allows you to build Node trees or any other structure, control of dependency injection, control of Node serialization, control of your own back stack and so much.
+Now, the major difference between the Activity and a Node, is that you have control of its constructor and internal implementation, things you don't have in the Android Activity per say, and it really makes a huge difference. This allows you to build Node trees or any other structure, control of dependency injection, control of Node serialization, control of your own back stack and so much.
 <BR>
 Continue exploring the project and you will find out.
 
