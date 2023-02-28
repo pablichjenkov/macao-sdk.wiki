@@ -1,19 +1,22 @@
 **What is component-tree**
 <BR>
 <BR>
-When you write code in compose-ui, very often, you pass a state as a composable function parameter in the following manner:
+When you write code in compose-ui, in most cases, you pass a state as a composable function parameter and then the functions renders it. It starts from the root state <-> root composable pair, all the way down to the text and buttons state. The start of your composable code usually looks something like this:
 
 ```kotlin
-// Activity
+// This scope holds a state, the one the composable function is about to render. This is non-composable world
 
-val composeRootState = ComposeStateRootFactory.getState() // This state is host somewhere in your Application
+val composeRootState = ComposeStateRootFactory.getState() // This state is hosted/scoped here
 
-setContent {
-    ComposeRootRendererFunction(composeRootState) // This function is isolated from the State it renders
+@Composable
+AComposableScope(composeRootState: ComposeRootState) { // Joint point between Composable world and non-Composable world
+
+    ComposeRootRendererFunction(composeRootState) // This is a Composable function that knows how to render implementations of ComposeRootState
+
 }
 
 ```
-In this case the Activity hosts the state for the composable function `ComposeRootRendererFunction` in this case. Or in other words, `composeRootState` is hoisted in the Activity.
+A root state holder could be an Activity in the case of Android or a Window in the case of a Desktop App or a UiViewController in the case of iOS. These are the entry points to the composable world in the different platforms.
 
 Another way of using compose is to host the state internally in the compose Nodes, using `remember` but the problem with this approach is that we lose testability and the ability to pass different implementations of the State to the composable function.
 
