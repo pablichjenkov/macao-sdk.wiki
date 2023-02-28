@@ -1,9 +1,10 @@
-**What is UiState3**
+**What is component-tree**
 <BR>
 <BR>
-When you write code in compose, very often, you bind a State to a Composable function in the following manner.
+When you write code in compose-ui, very often, you pass a state as a composable function parameter in the following manner:
 
 ```kotlin
+// Activity
 
 val composeRootState = ComposeStateRootFactory.getState() // This state is host somewhere in your Application
 
@@ -12,8 +13,11 @@ setContent {
 }
 
 ```
+In this case the Activity hosts the state for the composable function `ComposeRootRendererFunction` in this case. Or in other words, `composeRootState` is hoisted in the Activity.
 
-Very often too, your App state will be composed of other sub state classes within itself. We can model it like bellow, let's assume we have a nested renderable state with 3 levels.
+Another way of using compose is to host the state internally in the compose Nodes, using `remember` but the problem with this approach is that we lose testability and the ability to pass different implementations of the State to the composable function.
+
+Back to hoisting the state outside the composable function(which is the practice this project focus on), very often your App state will be composed of sub state within itself. To visualize the point let's model it like bellow, let's assume we have a nested renderable state with 3 levels.
 
 ```kotlin
 class ComposeStateRootImpl: IComposeStateRoot {
@@ -50,7 +54,7 @@ fun ComposeLevel3RendererFunction(stateLevel3: ComposedStateLevel3) {
 }
 ```
 
-The binding of a composable and the state it renders inside a composable is pretty straightforward. However, the root state doesn't have a parent state. It lives somewhere else, usually the platform entry point component. In Android for instance, you would use it like bellow:
+In this case the state is being hosted in the parent composable state. All the way up to the Activity or the root composable's state. A more complete scene of the previous code shown at the beggining.
 
 ```kotlin
 class MainActivity : ComponentActivity() {
@@ -69,36 +73,34 @@ class MainActivity : ComponentActivity() {
 }
 ```
 
-In this case, the Activity plays the role of the glue class that binds the 2 elements, the function and the state it renders.
-The same role the Activity is playing in this example, is the same role a **Node** does in **UiState3**. A node is basically a class that host
-a state for a composable function to render at some point.
+In this case, the Activity plays the role of the glue class that binds the 2 elements, the composable function and the state it renders.
+The same role the Activity is playing in this example, is the same role a **Component** does in **component-tree**. A **Component** is basically a class that host/hold a state for a composable function to pick up and render at some point.
 
 ```kotlin
-class SomeNode : Node {
-    val context: NodeContext = NodeContext()
-    
-    val someNodeState: SomeNodeState()
+class SomeComponent : Component {
+
+    val someComponentState: SomeComponentState()
     
     //...
 
     @Composable
     abstract fun Content(modifier: Modifier) {
-        SomeNodeComposable(someNodeState)
+        SomeComponentComposable(someComponentState)
     }
 
     //...
 }
 
 @Composable
-fun SomeNodeComposable(someNodeState: SomeNodeState) {}
+fun SomeComponentComposable(someComponentState: SomeComponentState) {}
 
-data class SomeNodeState
+data class SomeComponentState
 
 ```
 
 That is all it is, a glue class for 2 things, a Composable function and the State it renders.
 <BR>
-Now, the major difference between the Activity and a Node, is that you have control of its constructor and internal implementation, things you don't have in the Android Activity per say, and it really makes a huge difference. This allows you to build Node trees or any other structure, control of dependency injection, control of Node serialization, control of your own back stack and so much.
+Now, the major difference between the Activity and a Component, is that you have control of its constructor and internal implementation, things you don't have in the Android Activity per say, and it really makes a huge difference. This allows you to build Component trees or any other structure, control of dependency injection, control of Component serialization, control of your own back stack and so much.
 <BR>
 Continue exploring the project and you will find out.
 
